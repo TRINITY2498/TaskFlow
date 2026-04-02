@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>Task<em>Flow</em></h1>
+    <p class="tagline">stay on top of things.</p>
+  </header>
+
+  <!-- stats -->
+  <div class="stats-card">
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-lbl">Total</span>
+      </div>
+      <div class="divider-v"></div>
+      <div class="stat">
+        <span class="stat-num" id="statPending">0</span>
+        <span class="stat-lbl">Pending</span>
+      </div>
+      <div class="divider-v"></div>
+      <div class="stat">
+        <span class="stat-num s-done" id="statDone">0</span>
+        <span class="stat-lbl">Done</span>
+      </div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bar" id="progBar" style="width: 0%"></div>
+    </div>
+    <div class="prog-label" id="progLabel">0% complete</div>
+  </div>
+
+  <!-- input -->
+  <div class="input-row">
+    <input type="text" id="taskInput" placeholder="what needs to be done?" maxlength="120" autocomplete="off" />
+    <button class="add-btn" onclick="addTask()" title="Add">+</button>
+  </div>
+
+  <!-- filters -->
+  <div class="filter-bar">
+    <button class="f-btn active" onclick="setFilter('all', this)">all</button>
+    <button class="f-btn" onclick="setFilter('pending', this)">pending</button>
+    <button class="f-btn" onclick="setFilter('done', this)">done</button>
+  </div>
+
+  <!-- task list -->
+  <div id="taskList"></div>
+
+  <div class="footer">
+    <button class="clear-btn" onclick="clearDone()">clear completed</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
